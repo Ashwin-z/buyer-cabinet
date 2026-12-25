@@ -27,7 +27,7 @@ export function StatusPanel({ snapshot, order, onAction, headlineRef }: Props) {
 
   return (
     <section className="status" aria-labelledby="status-title">
-      <div aria-live="polite">
+      <div>
         <h2 id="status-title" className="status__now" ref={headlineRef} tabIndex={-1}>{copy.now}</h2>
         <p className="status__details">{copy.details}</p>
       </div>
