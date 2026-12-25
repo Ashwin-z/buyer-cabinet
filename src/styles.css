@@ -1,0 +1,217 @@
+/* Цвета взяты из предмета заказа: рыжая труба наружной канализации,
+   холодный бетон колодца, тёмная вода. Рыжий означает только ход заявки. */
+:root {
+  --ink: #10272d;
+  --muted: #50666c;
+  --water: #12343b;
+  --action: #0b6474;
+  --action-dark: #084b57;
+  --pipe: #d2691e;
+  --pipe-light: #ec9a56;
+  --pipe-dark: #a34c10;
+  --concrete: #e9eeee;
+  --line: #ccd7d8;
+  --paper: #fff;
+  --need: #fff0c9;
+  --need-line: #d9a514;
+
+  font-family: 'Golos Text Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--concrete);
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
+ol { list-style: none; }
+button, select { font: inherit; color: inherit; }
+h2 { font-size: 1.375rem; line-height: 1.25; font-weight: 650; }
+h3 { font-size: 0.9375rem; font-weight: 500; color: var(--muted); }
+dt { color: var(--muted); }
+
+:focus-visible { outline: 3px solid var(--need-line); outline-offset: 2px; }
+.status__now:focus { outline: none; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+.wrap { width: 100%; max-width: 1232px; margin-inline: auto; padding-inline: 16px; }
+
+/* Кнопки */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 10px 20px;
+  border: 1.5px solid var(--action); border-radius: 4px;
+  background: var(--paper); color: var(--action);
+  font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+}
+.button:hover { background: #e3f0f2; }
+.button--primary { background: var(--action); color: #fff; }
+.button--primary:hover { background: var(--action-dark); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Переключатель демонстрации */
+.demo { background: #d6e0e1; font-size: 0.875rem; }
+.demo__row { display: flex; align-items: center; gap: 8px 16px; padding-block: 8px; }
+.demo__label { flex: none; color: #3b5157; }
+.demo__label-rest { display: none; }
+.demo__select {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0 10px; font-size: 1rem;
+  background: var(--paper); border: 1px solid #8fa3a7; border-radius: 4px;
+}
+.demo__buttons { display: none; }
+.demo__buttons button {
+  min-height: 32px; padding: 4px 10px; border: 0; border-radius: 4px;
+  background: transparent; cursor: pointer;
+}
+.demo__buttons button:hover { background: #c4d1d3; }
+.demo__buttons button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+
+.topbar { background: var(--water); color: #c9dadd; }
+.topbar__row { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.topbar__company { color: #fff; font-weight: 600; }
+
+.order-title { margin: 28px 0 14px; font-size: 1.25rem; line-height: 1.3; font-weight: 500; }
+
+/* Статус */
+.status { padding: 24px 20px; background: var(--paper); border-radius: 6px; }
+.status__now {
+  max-width: 24ch; font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance;
+}
+.status__details { max-width: 62ch; margin-top: 12px; font-size: 1.0625rem; }
+
+.status__guide { display: grid; gap: 20px; }
+.status__guide p { margin-top: 4px; font-size: 1.0625rem; max-width: 48ch; }
+.todo--needed { padding: 16px; background: var(--need); border-left: 4px solid var(--need-line); }
+.todo--needed h3 { color: #5e4a0c; }
+.todo--needed p { font-weight: 600; }
+.todo .actions, .todo .button { margin-top: 14px; }
+.todo .actions .button { margin-top: 0; }
+
+/* Труба: каждый этап — отрезок с муфтой. Телефон: стояк, широкий экран: магистраль. */
+.pipe { --d: 22px; margin: 24px 0; }
+.pipe__step { position: relative; display: grid; align-content: start; gap: 0 12px; padding: 0 0 18px 48px; min-height: 62px; }
+.pipe__step:last-child { padding-bottom: 0; }
+.pipe__tube { position: absolute; left: 6px; top: 0; bottom: 0; width: var(--d); background: var(--fill); }
+.pipe__tube::before {
+  content: ''; position: absolute; left: -5px; right: -5px; top: 0; height: 20px;
+  border-radius: 3px; background: var(--fill);
+}
+.pipe__step {
+  --shade: 90deg;
+  --fill: linear-gradient(var(--shade), #c3cfd1, #e6ecec 35%, #b4c2c4);
+}
+.pipe__step--done, .pipe__step--active {
+  --fill: linear-gradient(var(--shade), var(--pipe), var(--pipe-light) 35%, var(--pipe-dark));
+}
+.pipe__step--waiting { --fill: linear-gradient(var(--shade), #dcae32, #f6dc8f 35%, #b98a10); }
+/* Текущий отрезок заполнен наполовину: этап начат, но не пройден. */
+.pipe__step--active .pipe__tube::after, .pipe__step--waiting .pipe__tube::after {
+  content: ''; position: absolute; inset: var(--rest, 60% 0 0 0);
+  background: linear-gradient(var(--shade), #c3cfd1, #e6ecec 35%, #b4c2c4);
+}
+.pipe__name { font-weight: 500; line-height: 1.25; }
+.pipe__state { font-size: 0.9375rem; color: var(--muted); }
+.pipe__step--active .pipe__name, .pipe__step--waiting .pipe__name { font-weight: 700; }
+.pipe__step--active .pipe__state { color: #8a3f0b; font-weight: 600; }
+.pipe__step--waiting .pipe__state { color: #6d5106; font-weight: 600; }
+
+/* Колонки: на телефоне оплата идёт сразу после статуса */
+.columns { display: grid; gap: 16px; margin-top: 16px; }
+.payment, .items, .payer { background: var(--paper); border-radius: 6px; padding: 20px; min-width: 0; }
+
+.payment { scroll-margin-top: 16px; }
+.payment__status { margin-top: 10px; padding-left: 12px; border-left: 4px solid var(--line); font-weight: 600; }
+.payment__status--awaiting { border-color: var(--need-line); }
+.payment__status--checking { border-color: var(--action); }
+.payment__status--paid { border-color: #2c8a57; }
+.payment__sum { margin-top: 18px; }
+.payment__sum strong { display: block; font-size: 2rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+.payment__sum span, .payment__hint { font-size: 0.9375rem; }
+.payment__sum span { color: var(--muted); }
+.payment__hint { margin-top: 10px; }
+.payment__invoice { display: grid; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.payment__note { font-size: 0.875rem; color: var(--muted); }
+
+.payer__name { margin-top: 10px; font-weight: 600; }
+.payer dl { margin-top: 8px; font-size: 0.9375rem; }
+.payer dl div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding-block: 3px; }
+.payer dd { overflow-wrap: anywhere; }
+.payer__note { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
+
+/* Товары */
+.items__intro { max-width: 64ch; margin-top: 6px; font-size: 0.9375rem; color: var(--muted); }
+.items__head { display: none; }
+.items__list { margin-top: 12px; }
+.item {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px 8px;
+  padding-block: 16px; border-top: 1px solid var(--line);
+}
+.item__number { color: var(--muted); }
+.item__names { overflow-wrap: break-word; text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
+.item__asked { font-size: 0.9375rem; color: var(--muted); }
+/* Уголок связывает строку заявки с предложением */
+.item__offer { position: relative; margin-top: 4px; padding-left: 22px; font-weight: 600; line-height: 1.35; }
+.item__offer::before {
+  content: ''; position: absolute; left: 5px; top: -2px; width: 11px; height: 14px;
+  border: solid var(--pipe); border-width: 0 0 2px 2px; border-bottom-left-radius: 5px;
+}
+.item__offer small { display: block; margin-top: 2px; font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+.item__facts { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 0.9375rem; }
+.item__facts dt { font-size: 0.8125rem; }
+.item__facts dd { font-variant-numeric: tabular-nums; }
+.item__sum dd { font-weight: 650; }
+.item--unpriced { margin-inline: -12px; padding-inline: 12px; background: #f1f5f5; }
+.item--not_found { background: var(--need); }
+.item--unpriced .item__offer::before { border-color: #869a9e; }
+.item--unpriced dd { font-weight: 400; color: #3f555b; }
+
+.total { padding-top: 18px; border-top: 2px solid var(--ink); }
+.total__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; font-weight: 600; }
+.total__row strong { font-size: 1.5rem; font-weight: 700; }
+.total__note { max-width: 62ch; margin-top: 6px; }
+
+.footer { padding-block: 28px 40px; font-size: 0.875rem; color: var(--muted); }
+
+@media (min-width: 720px) {
+  .demo__label-rest { display: inline; }
+  .wrap { padding-inline: 24px; }
+  .status { padding: 36px 40px; }
+  .status__guide { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); margin: 36px 0 32px; }
+  .pipe__step { --shade: 180deg; --rest: 0 0 0 55%; display: block; min-height: 0; padding: 52px 12px 0 0; }
+  .pipe__tube { left: 0; right: 0; top: 6px; bottom: auto; width: auto; height: 28px; }
+  .pipe__tube::before { left: 0; right: auto; top: -6px; bottom: -6px; width: 22px; height: auto; }
+  .pipe__name, .pipe__state { display: block; }
+}
+
+@media (min-width: 1040px) {
+  .demo__select { display: none; }
+  .demo__buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+
+  .columns { grid-template-columns: minmax(0, 1fr) 312px; grid-template-rows: auto 1fr; align-items: start; }
+  .items { grid-column: 1; grid-row: 1 / span 2; padding: 28px 32px; }
+  .payment, .payer { grid-column: 2; padding: 24px; }
+
+  /* Те же данные становятся таблицей */
+  .items__head, .item {
+    display: grid; column-gap: 14px;
+    grid-template-columns: 22px minmax(0, 1fr) 54px 78px 88px 116px;
+  }
+  .items__head { margin-top: 20px; padding-bottom: 8px; font-size: 0.875rem; color: var(--muted); }
+  .items__head span:nth-child(n + 3):nth-child(-n + 5) { text-align: right; }
+  .items__list { margin-top: 0; }
+  .item__facts { display: contents; }
+  .item__facts > div { font-size: 0.9375rem; text-align: right; }
+  .item__facts > .item__ship { text-align: left; font-size: 0.875rem; }
+  .item__facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media print { .demo, .actions, .button { display: none; } }
