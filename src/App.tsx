@@ -37,7 +37,9 @@ export function App() {
           <span>Кабинет покупателя</span>
         </div>
       </header>
-      <main className="wrap">
+      {/* key: при смене состояния блок создаётся заново. Переводчик в браузере подменяет
+          текстовые узлы, и точечное обновление React на такой странице падает. */}
+      <main className="wrap" key={id}>
         <h1 className="order-title">Заявка № {order.number}</h1>
         <StatusPanel snapshot={snapshot} order={order} onAction={act} headlineRef={headline} />
         <div className="columns">
